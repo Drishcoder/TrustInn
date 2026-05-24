@@ -1,8 +1,8 @@
-# 🏡 LocalHaven - Authentic Local Stays & Experiences Platform
+# 🏡 TrustInn - Authentic Local Stays & Experiences Platform
 
 ## 📋 Overview
 
-LocalHaven is a comprehensive platform that connects families offering stays and food services with tourists seeking authentic local experiences. It prioritizes **safety, hygiene, trust, and cultural immersion** while countering "smart tourism" by emphasizing human connection and local authenticity.
+TrustInn is a comprehensive platform that connects families offering stays and food services with tourists seeking authentic local experiences. It prioritizes **safety, hygiene, trust, and cultural immersion** while countering "smart tourism" by emphasizing human connection and local authenticity.
 
 ## 🎯 Core Objectives
 
@@ -369,9 +369,9 @@ DietaryPreferences:
 ## 📧 Contact & Feedback
 
 For bug reports, feature requests, or questions:
-- Email: support@localhaven.com
+- Email: support@TrustInn.com
 - Community Forum: Coming soon
-- Social Media: @LocalHavenApp
+- Social Media: @TrustInnApp
 
 ## 📄 Legal & Policies
 
@@ -384,7 +384,7 @@ For bug reports, feature requests, or questions:
 
 ## 🌍 Future Vision
 
-LocalHaven aims to:
+TrustInn aims to:
 1. **Create genuine connections** between cultures
 2. **Support local economies** by fair compensation
 3. **Ensure safety** through rigorous verification
@@ -400,7 +400,7 @@ LocalHaven aims to:
 ```
 Frontend:     http://localhost:3000
 API Server:   http://localhost:5000
-Database:     mongodb://localhost:27017/localhaven
+Database:     mongodb://localhost:27017/TrustInn
 ```
 
 ### API Endpoints (Future):
@@ -422,4 +422,4 @@ PUT    /api/users/:id/profile
 **Last Updated:** May 2026  
 **Status:** Active Development
 
-🏡 **LocalHaven - Connecting Hearts, Sharing Cultures** 🌍
+🏡 **TrustInn - Connecting Hearts, Sharing Cultures** 🌍
