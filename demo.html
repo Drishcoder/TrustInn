@@ -1,0 +1,1651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LocalHaven - Authentic Stays & Local Experiences</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #2c5aa0;
+            --secondary: #f39c12;
+            --success: #27ae60;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --border: #bdc3c7;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #f5f5f5;
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary) 0%, #1e3a5f 100%);
+            color: white;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .nav-buttons {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        button {
+            padding: 0.6rem 1.2rem;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+        }
+
+        .btn-primary {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background: #e67e22;
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: white;
+            color: var(--primary);
+        }
+
+        .btn-secondary:hover {
+            background: var(--light);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: white;
+        }
+
+        .btn-success:hover {
+            background: #229954;
+        }
+
+        .btn-danger {
+            background: var(--danger);
+            color: white;
+        }
+
+        .btn-danger:hover {
+            background: #c0392b;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.9rem;
+        }
+
+        main {
+            min-height: calc(100vh - 100px);
+        }
+
+        .section {
+            display: none;
+            padding: 2rem;
+            animation: fadeIn 0.3s;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Home Page */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 90, 160, 0.9), rgba(30, 58, 95, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%23f5f5f5" width="1200" height="600"/></svg>');
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin: 2rem 0;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .feature-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card h3 {
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        /* Forms */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        input[type="text"],
+        input[type="email"],
+        input[type="password"],
+        input[type="number"],
+        input[type="date"],
+        input[type="tel"],
+        select,
+        textarea {
+            width: 100%;
+            padding: 0.8rem;
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+
+        input:focus,
+        select:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(44, 90, 160, 0.1);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .checkbox-group,
+        .radio-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .checkbox-item,
+        .radio-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        input[type="checkbox"],
+        input[type="radio"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+        }
+
+        /* Dashboard */
+        .dashboard {
+            background: white;
+            border-radius: 8px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, var(--primary), #1e3a5f);
+            color: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            text-align: center;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Listings */
+        .listing-card {
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .listing-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+        }
+
+        .listing-image {
+            width: 100%;
+            height: 250px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.2rem;
+        }
+
+        .listing-content {
+            padding: 1.5rem;
+        }
+
+        .listing-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 1rem;
+        }
+
+        .listing-title {
+            font-size: 1.5rem;
+            color: var(--primary);
+            margin-bottom: 0.5rem;
+        }
+
+        .listing-rating {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--warning);
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            margin-right: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .badge-success {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .badge-warning {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .badge-info {
+            background: #d1ecf1;
+            color: #0c5460;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal-content {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 8px;
+            max-width: 600px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+        }
+
+        .modal-close {
+            position: absolute;
+            right: 1rem;
+            top: 1rem;
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            border-bottom: 2px solid var(--border);
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+
+        .tab-btn {
+            background: none;
+            border: none;
+            padding: 1rem 1.5rem;
+            cursor: pointer;
+            font-size: 1rem;
+            color: var(--dark);
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab-btn.active {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        th {
+            background: var(--primary);
+            color: white;
+            padding: 1rem;
+            text-align: left;
+        }
+
+        td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        tr:hover {
+            background: var(--light);
+        }
+
+        /* Timeline */
+        .timeline {
+            position: relative;
+            padding: 20px 0;
+        }
+
+        .timeline-item {
+            padding-left: 40px;
+            margin-bottom: 30px;
+            position: relative;
+        }
+
+        .timeline-item:before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            width: 20px;
+            height: 20px;
+            background: var(--primary);
+            border-radius: 50%;
+            border: 3px solid white;
+            box-shadow: 0 0 0 2px var(--primary);
+        }
+
+        .timeline-item:not(:last-child):after {
+            content: '';
+            position: absolute;
+            left: 9px;
+            top: 20px;
+            width: 2px;
+            height: 40px;
+            background: var(--border);
+        }
+
+        /* Alerts */
+        .alert {
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+            display: flex;
+            gap: 1rem;
+            align-items: start;
+        }
+
+        .alert-success {
+            background: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .alert-danger {
+            background: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .alert-warning {
+            background: #fff3cd;
+            color: #856404;
+            border: 1px solid #ffeeba;
+        }
+
+        .alert-info {
+            background: #d1ecf1;
+            color: #0c5460;
+            border: 1px solid #bee5eb;
+        }
+
+        /* Progress Bar */
+        .progress-bar {
+            width: 100%;
+            height: 8px;
+            background: var(--light);
+            border-radius: 10px;
+            overflow: hidden;
+            margin-bottom: 1rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            background: var(--success);
+            transition: width 0.3s;
+        }
+
+        /* Rating Stars */
+        .star-rating {
+            display: flex;
+            gap: 0.2rem;
+            font-size: 1.5rem;
+        }
+
+        .star {
+            cursor: pointer;
+            color: #ddd;
+            transition: color 0.2s;
+        }
+
+        .star.active,
+        .star:hover {
+            color: var(--warning);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .header-content {
+                flex-direction: column;
+            }
+
+            .tabs {
+                flex-direction: column;
+            }
+
+            .tab-btn {
+                text-align: left;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    🏡 LocalHaven
+                </div>
+                <div class="nav-buttons">
+                    <button class="btn-secondary nav-btn" data-section="home">Home</button>
+                    <button class="btn-secondary nav-btn" data-section="browse">Browse Stays</button>
+                    <button class="btn-secondary nav-btn" data-section="experiences">Experiences</button>
+                    <button id="authToggleBtn" class="btn-primary">Login / Sign Up</button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="container">
+        <!-- HOME SECTION -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h1>🌍 Authentic Local Experiences</h1>
+                <p>Connect with real families, stay in their homes, and immerse yourself in authentic local culture. Safe, verified, and unforgettable.</p>
+                <div class="hero-buttons">
+                    <button class="btn-primary nav-btn" data-section="browse">Find a Stay</button>
+                    <button class="btn-secondary nav-btn" data-section="host-signup">Become a Host</button>
+                </div>
+            </div>
+
+            <h2 style="color: var(--primary); margin-bottom: 2rem;">Why LocalHaven?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">🛡️</div>
+                    <h3>Verified & Safe</h3>
+                    <p>All homes and hosts undergo AI-powered verification, background checks, and safety certifications.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🍽️</div>
+                    <h3>Food Safety First</h3>
+                    <p>Comprehensive hygiene standards, allergy management, and certified kitchens ensure peace of mind.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">👥</div>
+                    <h3>Real Connections</h3>
+                    <p>Meet real families, learn local traditions, and create genuine friendships across cultures.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">🎓</div>
+                    <h3>Cultural Experiences</h3>
+                    <p>Cooking classes, local tours, festivals, and crafts - designed by locals for authentic immersion.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">⭐</div>
+                    <h3>Trust Built Over Time</h3>
+                    <p>Review system, trust badges, and transparent dashboards ensure credibility and accountability.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">💰</div>
+                    <h3>Fair Pricing</h3>
+                    <p>Dynamic pricing, loyalty rewards, and transparent commission ensure value for all parties.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- AUTH MODAL -->
+        <div id="authModal" class="modal">
+            <div class="modal-content">
+                <button class="modal-close" onclick="closeModal('authModal')">&times;</button>
+                <h2 style="margin-bottom: 2rem;">Login / Sign Up</h2>
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'login-tab')">Login</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'signup-tab')">Sign Up</button>
+                </div>
+
+                <div id="login-tab" class="tab-content active">
+                    <form onsubmit="handleLogin(event)">
+                        <div class="form-group">
+                            <label for="login-email">Email:</label>
+                            <input type="email" id="login-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="login-password">Password:</label>
+                            <input type="password" id="login-password" required>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Login</button>
+                    </form>
+                </div>
+
+                <div id="signup-tab" class="tab-content">
+                    <form onsubmit="handleSignup(event)">
+                        <div class="form-group">
+                            <label for="signup-name">Full Name:</label>
+                            <input type="text" id="signup-name" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-email">Email:</label>
+                            <input type="email" id="signup-email" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-password">Password:</label>
+                            <input type="password" id="signup-password" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="signup-role">I am a:</label>
+                            <select id="signup-role">
+                                <option value="guest">Guest (Looking for stays)</option>
+                                <option value="host">Host (Offering stays)</option>
+                                <option value="both">Both</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn-primary" style="width: 100%;">Create Account</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- BROWSE STAYS SECTION -->
+        <section id="browse" class="section">
+            <h1 style="color: var(--primary); margin-bottom: 2rem;">Find Your Perfect Stay</h1>
+
+            <div class="dashboard" style="margin-bottom: 2rem;">
+                <h3 style="margin-bottom: 1rem;">Search & Filter</h3>
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                    <div class="form-group">
+                        <label>Location:</label>
+                        <input type="text" id="filterLocation" placeholder="City, region...">
+                    </div>
+                    <div class="form-group">
+                        <label>Check-in Date:</label>
+                        <input type="date" id="filterCheckin">
+                    </div>
+                    <div class="form-group">
+                        <label>Check-out Date:</label>
+                        <input type="date" id="filterCheckout">
+                    </div>
+                    <div class="form-group">
+                        <label>Guests:</label>
+                        <input type="number" id="filterGuests" min="1" value="1">
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Dietary & Allergy Requirements:</h4>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diet-vegetarian" value="vegetarian">
+                        <label for="diet-vegetarian">Vegetarian</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diet-vegan" value="vegan">
+                        <label for="diet-vegan">Vegan</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="diet-gluten" value="gluten-free">
+                        <label for="diet-gluten">Gluten-Free</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="allergy-peanuts" value="peanuts">
+                        <label for="allergy-peanuts">Peanut Allergy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="allergy-shellfish" value="shellfish">
+                        <label for="allergy-shellfish">Shellfish Allergy</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="allergy-dairy" value="dairy">
+                        <label for="allergy-dairy">Dairy-Free</label>
+                    </div>
+                </div>
+
+                <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Safety & Verification:</h4>
+                <div class="checkbox-group">
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="verify-background" checked>
+                        <label for="verify-background">Background Verified</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="verify-hygiene" checked>
+                        <label for="verify-hygiene">Hygiene Certified</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="verify-home">
+                        <label for="verify-home">Home Verified</label>
+                    </div>
+                    <div class="checkbox-item">
+                        <input type="checkbox" id="insurance-coverage" checked>
+                        <label for="insurance-coverage">Insurance Covered</label>
+                    </div>
+                </div>
+
+                <button class="btn-primary" style="margin-top: 1.5rem;" onclick="filterListings()">Apply Filters</button>
+            </div>
+
+            <div id="listingsContainer" style="margin-top: 2rem;"></div>
+        </section>
+
+        <!-- HOST SIGNUP SECTION -->
+        <section id="host-signup" class="section">
+            <h1 style="color: var(--primary); margin-bottom: 2rem;">Become a Host</h1>
+
+            <div class="dashboard">
+                <div class="alert alert-info">
+                    <span>📋</span>
+                    <div>Complete all steps to verify your home and become a trusted host. This ensures guest safety and your credibility.</div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'host-step1')">1. Profile</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-step2')">2. Home Details</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-step3')">3. Hygiene & Safety</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-step4')">4. Review & Submit</button>
+                </div>
+
+                <!-- Step 1: Profile -->
+                <div id="host-step1" class="tab-content active">
+                    <h3>Your Profile Information</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="host-name">Full Name:</label>
+                            <input type="text" id="host-name" placeholder="Your full name">
+                        </div>
+                        <div class="form-group">
+                            <label for="host-email">Email:</label>
+                            <input type="email" id="host-email" placeholder="your@email.com">
+                        </div>
+                        <div class="form-group">
+                            <label for="host-phone">Phone Number:</label>
+                            <input type="tel" id="host-phone" placeholder="+1 (555) 000-0000">
+                        </div>
+                        <div class="form-group">
+                            <label for="host-location">City/Region:</label>
+                            <input type="text" id="host-location" placeholder="Where is your home?">
+                        </div>
+                        <div class="form-group">
+                            <label for="host-language">Languages Spoken:</label>
+                            <input type="text" id="host-language" placeholder="e.g., English, Spanish, French">
+                        </div>
+                        <div class="form-group">
+                            <label for="host-bio">About You:</label>
+                            <textarea id="host-bio" placeholder="Tell guests about yourself, your family, and what makes your home special..."></textarea>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 2: Home Details -->
+                <div id="host-step2" class="tab-content">
+                    <h3>Home & Accommodation Details</h3>
+                    <form>
+                        <div class="form-group">
+                            <label for="home-address">Full Address:</label>
+                            <input type="text" id="home-address" placeholder="Street, number, city, postal code">
+                        </div>
+                        <div class="form-group">
+                            <label for="home-type">Type of Accommodation:</label>
+                            <select id="home-type">
+                                <option value="">Select...</option>
+                                <option value="house">Entire House</option>
+                                <option value="apartment">Apartment</option>
+                                <option value="room">Private Room</option>
+                                <option value="shared">Shared Room</option>
+                            </select>
+                        </div>
+                        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 1rem;">
+                            <div class="form-group">
+                                <label for="home-bedrooms">Bedrooms:</label>
+                                <input type="number" id="home-bedrooms" min="1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="home-bathrooms">Bathrooms:</label>
+                                <input type="number" id="home-bathrooms" min="1" value="1">
+                            </div>
+                            <div class="form-group">
+                                <label for="home-guests">Max Guests:</label>
+                                <input type="number" id="home-guests" min="1" value="2">
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label>Amenities:</label>
+                            <div class="checkbox-group">
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-wifi" value="wifi">
+                                    <label for="amenity-wifi">WiFi</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-ac" value="ac">
+                                    <label for="amenity-ac">Air Conditioning</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-kitchen" value="kitchen" checked>
+                                    <label for="amenity-kitchen">Kitchen</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-tv" value="tv">
+                                    <label for="amenity-tv">TV</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-parking" value="parking">
+                                    <label for="amenity-parking">Parking</label>
+                                </div>
+                                <div class="checkbox-item">
+                                    <input type="checkbox" id="amenity-garden" value="garden">
+                                    <label for="amenity-garden">Garden</label>
+                                </div>
+                            </div>
+                        </div>
+                    </form>
+                </div>
+
+                <!-- Step 3: Hygiene & Safety -->
+                <div id="host-step3" class="tab-content">
+                    <h3>Hygiene & Safety Certification</h3>
+                    <div class="alert alert-warning">
+                        <span>⚠️</span>
+                        <div>Be honest about your kitchen and home conditions. Guest safety is our priority.</div>
+                    </div>
+
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Kitchen Hygiene Checklist:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-separate-cutting" value="separate-cutting" style="width: auto;">
+                            <label for="hyg-separate-cutting">Separate cutting boards for meat/vegetables</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-storage" value="proper-storage" style="width: auto;">
+                            <label for="hyg-storage">Proper food storage (refrigeration at safe temps)</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-water" value="safe-water" style="width: auto;">
+                            <label for="hyg-water">Clean, safe drinking water system</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-pests" value="pest-control" style="width: auto;">
+                            <label for="hyg-pests">Pest control & prevention measures</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-cleaning" value="regular-cleaning" style="width: auto;">
+                            <label for="hyg-cleaning">Regular cleaning schedule & sanitization</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="hyg-allergen" value="allergen-free" style="width: auto;">
+                            <label for="hyg-allergen">Allergen management procedures</label>
+                        </div>
+                    </div>
+
+                    <h4 style="margin-top: 2rem; margin-bottom: 1rem;">Home Safety:</h4>
+                    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem;">
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="safe-locks" value="secure-locks" style="width: auto;">
+                            <label for="safe-locks">Secure locks & door systems</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="safe-fire" value="fire-safety" style="width: auto;">
+                            <label for="safe-fire">Fire extinguisher & smoke alarms</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="safe-first-aid" value="first-aid" style="width: auto;">
+                            <label for="safe-first-aid">First aid kit on hand</label>
+                        </div>
+                        <div class="checkbox-item" style="flex-direction: column; align-items: flex-start; gap: 0;">
+                            <input type="checkbox" id="safe-insurance" value="liability-insurance" style="width: auto;">
+                            <label for="safe-insurance">Liability insurance coverage</label>
+                        </div>
+                    </div>
+
+                    <div class="form-group" style="margin-top: 2rem;">
+                        <label for="hyg-notes">Additional Safety Information:</label>
+                        <textarea id="hyg-notes" placeholder="Any special safety features or measures..."></textarea>
+                    </div>
+                </div>
+
+                <!-- Step 4: Review & Submit -->
+                <div id="host-step4" class="tab-content">
+                    <h3>Review Your Information</h3>
+                    <div class="alert alert-info">
+                        <span>ℹ️</span>
+                        <div>Please review all information before submitting. You can edit details after approval.</div>
+                    </div>
+
+                    <div id="host-review-content" style="background: var(--light); padding: 1.5rem; border-radius: 8px; margin-top: 2rem;"></div>
+
+                    <div style="margin-top: 2rem;">
+                        <h4>Terms & Conditions:</h4>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="host-terms" required>
+                            <label for="host-terms">I agree to the Terms & Conditions and commit to maintaining safety & hygiene standards</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="host-data" required>
+                            <label for="host-data">I consent to background verification and home inspection</label>
+                        </div>
+                    </div>
+
+                    <button class="btn-success" style="margin-top: 2rem; width: 100%; padding: 1rem;" onclick="submitHostOnboarding()">Submit for Verification</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- EXPERIENCES SECTION -->
+        <section id="experiences" class="section">
+            <h1 style="color: var(--primary); margin-bottom: 2rem;">🎓 Local Experiences</h1>
+
+            <div class="alert alert-info">
+                <span>🌟</span>
+                <div>Authentic activities hosted by local families. Learn cooking, crafts, traditions, and connect with real people.</div>
+            </div>
+
+            <div style="margin-bottom: 2rem;">
+                <div class="form-group">
+                    <input type="text" id="experienceSearch" placeholder="Search experiences..." style="padding: 1rem;">
+                </div>
+            </div>
+
+            <div id="experiencesContainer" style="display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 2rem;"></div>
+        </section>
+
+        <!-- GUEST DASHBOARD -->
+        <section id="guest-dashboard" class="section">
+            <h1 style="color: var(--primary); margin-bottom: 2rem;">My Bookings</h1>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="upcoming-count">0</div>
+                    <div>Upcoming Stays</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="completed-count">0</div>
+                    <div>Completed Stays</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="loyalty-points">0</div>
+                    <div>Loyalty Points</div>
+                </div>
+            </div>
+
+            <div id="guestBookingsContainer" style="margin-top: 2rem;"></div>
+        </section>
+
+        <!-- HOST DASHBOARD -->
+        <section id="host-dashboard" class="section">
+            <h1 style="color: var(--primary); margin-bottom: 2rem;">Host Dashboard</h1>
+
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <div class="stat-number" id="pending-bookings">0</div>
+                    <div>Pending Bookings</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="total-revenue">$0</div>
+                    <div>Total Revenue</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" id="host-rating">4.8</div>
+                    <div>Rating</div>
+                </div>
+            </div>
+
+            <div class="dashboard" style="margin-top: 2rem;">
+                <h3>Manage Your Listing</h3>
+                <p style="color: #666; margin-bottom: 1rem;">Your home is live! Manage pricing, respond to inquiries, and view guest feedback.</p>
+                
+                <div class="tabs">
+                    <button class="tab-btn active" onclick="switchTab(this, 'host-listings')">My Listings</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-pricing')">Pricing & Availability</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-bookings')">Bookings</button>
+                    <button class="tab-btn" onclick="switchTab(this, 'host-reviews')">Reviews</button>
+                </div>
+
+                <div id="host-listings" class="tab-content active">
+                    <div class="listing-card">
+                        <div class="listing-image">🏡 Sample Home</div>
+                        <div class="listing-content">
+                            <div class="listing-header">
+                                <div>
+                                    <div class="listing-title">Cozy Family Home</div>
+                                    <div style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">Sample listing for demonstration</div>
+                                    <span class="badge badge-success">✓ Verified</span>
+                                    <span class="badge badge-success">✓ Hygiene Certified</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="host-pricing" class="tab-content">
+                    <h4>Set Your Prices</h4>
+                    <div style="background: white; padding: 1.5rem; border-radius: 8px;">
+                        <div class="form-group">
+                            <label for="nightly-rate">Nightly Rate (USD):</label>
+                            <input type="number" id="nightly-rate" value="80" min="10">
+                        </div>
+                        <div class="form-group">
+                            <label for="seasonal-adjustment">Seasonal Adjustment (%):</label>
+                            <input type="number" id="seasonal-adjustment" value="0" min="-50" max="100">
+                        </div>
+                        <button class="btn-success" onclick="updatePricing()">Save Pricing</button>
+                    </div>
+                </div>
+
+                <div id="host-bookings" class="tab-content">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Guest Name</th>
+                                <th>Check-in</th>
+                                <th>Check-out</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="host-bookings-list">
+                            <tr>
+                                <td colspan="5" style="text-align: center; color: #999;">No bookings yet</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="host-reviews" class="tab-content">
+                    <div style="text-align: center; color: #999; padding: 2rem;">
+                        No reviews yet. Complete your first booking to receive reviews!
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer style="background: var(--dark); color: white; padding: 2rem; margin-top: 4rem; text-align: center;">
+        <p>&copy; 2026 LocalHaven. Connecting families with authentic travelers worldwide.</p>
+        <p style="font-size: 0.9rem; color: #bbb; margin-top: 1rem;">Safety • Trust • Cultural Exchange • Fair Compensation</p>
+    </footer>
+
+    <script>
+        // ============= DATA MANAGEMENT =============
+        const appData = {
+            user: null,
+            listings: [
+                {
+                    id: 1,
+                    hostName: "Maria Rossi",
+                    location: "Tuscany, Italy",
+                    title: "Rustic Tuscan Villa",
+                    description: "Beautiful countryside home with authentic Italian cooking experiences",
+                    price: 85,
+                    rating: 4.9,
+                    reviews: 24,
+                    image: "🏡",
+                    bedrooms: 3,
+                    bathrooms: 2,
+                    maxGuests: 6,
+                    amenities: ["kitchen", "wifi", "garden"],
+                    hygieneCertified: true,
+                    backgroundVerified: true,
+                    homeVerified: true,
+                    insurance: true,
+                    allergenFriendly: ["vegetarian", "vegan", "gluten-free"],
+                    languages: ["Italian", "English"],
+                    specialties: ["Cooking", "Wine tasting", "Local tours"]
+                },
+                {
+                    id: 2,
+                    hostName: "Kenji Tanaka",
+                    location: "Kyoto, Japan",
+                    title: "Traditional Japanese House",
+                    description: "Experience authentic Japanese culture and home-cooked meals",
+                    price: 75,
+                    rating: 4.8,
+                    reviews: 18,
+                    image: "🏯",
+                    bedrooms: 2,
+                    bathrooms: 1,
+                    maxGuests: 4,
+                    amenities: ["kitchen", "wifi"],
+                    hygieneCertified: true,
+                    backgroundVerified: true,
+                    homeVerified: true,
+                    insurance: true,
+                    allergenFriendly: ["vegetarian", "vegan"],
+                    languages: ["Japanese", "English"],
+                    specialties: ["Cooking", "Tea ceremony", "Calligraphy"]
+                },
+                {
+                    id: 3,
+                    hostName: "Amara Okafor",
+                    location: "Lagos, Nigeria",
+                    title: "Warm Nigerian Home",
+                    description: "Experience Nigerian hospitality and traditional cuisine",
+                    price: 55,
+                    rating: 4.7,
+                    reviews: 12,
+                    image: "🏠",
+                    bedrooms: 2,
+                    bathrooms: 2,
+                    maxGuests: 5,
+                    amenities: ["kitchen", "ac", "wifi"],
+                    hygieneCertified: true,
+                    backgroundVerified: true,
+                    homeVerified: true,
+                    insurance: true,
+                    allergenFriendly: ["vegetarian", "vegan", "gluten-free"],
+                    languages: ["English", "Yoruba"],
+                    specialties: ["Cooking", "Local tours", "Market visits"]
+                }
+            ],
+            experiences: [
+                {
+                    id: 1,
+                    hostName: "Maria Rossi",
+                    title: "Italian Pasta Making Class",
+                    description: "Learn to make fresh pasta from scratch with Maria",
+                    duration: "3 hours",
+                    price: 45,
+                    rating: 4.9,
+                    reviews: 15,
+                    location: "Tuscany, Italy",
+                    maxGuests: 6
+                },
+                {
+                    id: 2,
+                    hostName: "Kenji Tanaka",
+                    title: "Traditional Japanese Cooking",
+                    description: "Master the art of authentic Japanese home cooking",
+                    duration: "4 hours",
+                    price: 55,
+                    rating: 4.8,
+                    reviews: 12,
+                    location: "Kyoto, Japan",
+                    maxGuests: 4
+                },
+                {
+                    id: 3,
+                    hostName: "Amara Okafor",
+                    title: "Nigerian Jollof Rice & Stories",
+                    description: "Cook traditional Jollof rice while learning Nigerian culture",
+                    duration: "2.5 hours",
+                    price: 35,
+                    rating: 4.7,
+                    reviews: 8,
+                    location: "Lagos, Nigeria",
+                    maxGuests: 8
+                }
+            ],
+            bookings: [],
+            reviews: []
+        };
+
+        // ============= INITIALIZATION =============
+        document.addEventListener('DOMContentLoaded', function() {
+            setupEventListeners();
+            displayListings();
+            displayExperiences();
+            updateDashboards();
+        });
+
+        function setupEventListeners() {
+            // Navigation buttons
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', function() {
+                    const section = this.getAttribute('data-section');
+                    showSection(section);
+                });
+            });
+
+            // Auth modal
+            document.getElementById('authToggleBtn').addEventListener('click', () => {
+                openModal('authModal');
+            });
+
+            // Filter listings
+            document.getElementById('filterLocation').addEventListener('change', filterListings);
+            document.querySelectorAll('#browse input[type="checkbox"]').forEach(cb => {
+                cb.addEventListener('change', filterListings);
+            });
+        }
+
+        // ============= NAVIGATION & SECTIONS =============
+        function showSection(sectionId) {
+            document.querySelectorAll('.section').forEach(section => {
+                section.classList.remove('active');
+            });
+            document.getElementById(sectionId).classList.add('active');
+            window.scrollTo(0, 0);
+        }
+
+        // ============= MODAL FUNCTIONS =============
+        function openModal(modalId) {
+            document.getElementById(modalId).classList.add('active');
+        }
+
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+
+        // ============= TAB SWITCHING =============
+        function switchTab(button, tabId) {
+            const parent = button.parentElement;
+            parent.querySelectorAll('.tab-btn').forEach(btn => btn.classList.remove('active'));
+            button.classList.add('active');
+
+            parent.parentElement.querySelectorAll('.tab-content').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+        }
+
+        // ============= AUTHENTICATION =============
+        function handleLogin(event) {
+            event.preventDefault();
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            appData.user = {
+                email: email,
+                role: 'guest',
+                loyaltyPoints: 150
+            };
+
+            localStorage.setItem('localHavenUser', JSON.stringify(appData.user));
+            updateAuthUI();
+            closeModal('authModal');
+            showSection('guest-dashboard');
+        }
+
+        function handleSignup(event) {
+            event.preventDefault();
+            const name = document.getElementById('signup-name').value;
+            const email = document.getElementById('signup-email').value;
+            const role = document.getElementById('signup-role').value;
+
+            appData.user = {
+                name: name,
+                email: email,
+                role: role,
+                loyaltyPoints: 0
+            };
+
+            localStorage.setItem('localHavenUser', JSON.stringify(appData.user));
+            updateAuthUI();
+            closeModal('authModal');
+
+            if (role === 'host' || role === 'both') {
+                showSection('host-signup');
+            } else {
+                showSection('guest-dashboard');
+            }
+        }
+
+        function updateAuthUI() {
+            const btn = document.getElementById('authToggleBtn');
+            if (appData.user) {
+                btn.textContent = `Logout (${appData.user.name || appData.user.email})`;
+                btn.className = 'btn-danger';
+                btn.onclick = logout;
+            } else {
+                btn.textContent = 'Login / Sign Up';
+                btn.className = 'btn-primary';
+                btn.onclick = () => openModal('authModal');
+            }
+        }
+
+        function logout() {
+            appData.user = null;
+            localStorage.removeItem('localHavenUser');
+            updateAuthUI();
+            showSection('home');
+        }
+
+        // ============= LISTINGS & FILTERING =============
+        function displayListings() {
+            const container = document.getElementById('listingsContainer');
+            container.innerHTML = appData.listings.map(listing => createListingHTML(listing)).join('');
+        }
+
+        function createListingHTML(listing) {
+            return `
+                <div class="listing-card">
+                    <div class="listing-image">${listing.image}</div>
+                    <div class="listing-content">
+                        <div class="listing-header">
+                            <div>
+                                <div class="listing-title">${listing.title}</div>
+                                <div style="color: #666; font-size: 0.9rem; margin-bottom: 0.5rem;">${listing.location}</div>
+                                <div class="listing-rating">
+                                    ${'⭐'.repeat(Math.floor(listing.rating))} ${listing.rating} (${listing.reviews} reviews)
+                                </div>
+                            </div>
+                            <div style="text-align: right;">
+                                <div style="font-size: 1.5rem; color: var(--primary); font-weight: bold;">$${listing.price}</div>
+                                <div style="font-size: 0.8rem; color: #666;">per night</div>
+                            </div>
+                        </div>
+                        <p style="margin: 1rem 0; color: #666;">${listing.description}</p>
+                        
+                        <div style="margin-bottom: 1rem;">
+                            ${listing.hygieneCertified ? '<span class="badge badge-success">✓ Hygiene Certified</span>' : ''}
+                            ${listing.backgroundVerified ? '<span class="badge badge-success">✓ Background Verified</span>' : ''}
+                            ${listing.homeVerified ? '<span class="badge badge-info">✓ Home Verified</span>' : ''}
+                            ${listing.insurance ? '<span class="badge badge-info">✓ Insurance Covered</span>' : ''}
+                        </div>
+
+                        <div style="font-size: 0.9rem; margin-bottom: 1rem;">
+                            <strong>🛏️ ${listing.bedrooms} bed • 🚿 ${listing.bathrooms} bath • 👥 Max ${listing.maxGuests} guests</strong>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="display: block; margin-bottom: 0.5rem;">Languages:</strong>
+                            <p style="margin: 0; color: #666; font-size: 0.9rem;">${listing.languages.join(', ')}</p>
+                        </div>
+
+                        <div style="margin-bottom: 1rem;">
+                            <strong style="display: block; margin-bottom: 0.5rem;">🍽️ Allergy Friendly Options:</strong>
+                            <div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
+                                ${listing.allergenFriendly.map(a => `<span class="badge badge-info">${a}</span>`).join('')}
+                            </div>
+                        </div>
+
+                        <button class="btn-primary" style="width: 100%;" onclick="bookListing(${listing.id})">View & Book</button>
+                    </div>
+                </div>
+            `;
+        }
+
+        function filterListings() {
+            const location = document.getElementById('filterLocation').value.toLowerCase();
+            const vegetarian = document.getElementById('diet-vegetarian').checked;
+            const vegan = document.getElementById('diet-vegan').checked;
+            const glutenFree = document.getElementById('diet-gluten').checked;
+            const peanuts = document.getElementById('allergy-peanuts').checked;
+            
+            const filtered = appData.listings.filter(listing => {
+                let match = true;
+
+                if (location && !listing.location.toLowerCase().includes(location)) {
+                    match = false;
+                }
+
+                if (vegetarian && !listing.allergenFriendly.includes('vegetarian')) {
+                    match = false;
+                }
+                if (vegan && !listing.allergenFriendly.includes('vegan')) {
+                    match = false;
+                }
+                if (glutenFree && !listing.allergenFriendly.includes('gluten-free')) {
+                    match = false;
+                }
+
+                return match;
+            });
+
+            const container = document.getElementById('listingsContainer');
+            if (filtered.length === 0) {
+                container.innerHTML = '<div class="alert alert-info">No listings match your criteria. Try adjusting your filters.</div>';
+            } else {
+                container.innerHTML = filtered.map(listing => createListingHTML(listing)).join('');
+            }
+        }
+
+        function bookListing(listingId) {
+            if (!appData.user) {
+                alert('Please log in first');
+                openModal('authModal');
+                return;
+            }
+
+            const listing = appData.listings.find(l => l.id === listingId);
+            const checkin = document.getElementById('filterCheckin').value;
+            const checkout = document.getElementById('filterCheckout').value;
+
+            if (!checkin || !checkout) {
+                alert('Please select check-in and check-out dates');
+                return;
+            }
+
+            const booking = {
+                id: Date.now(),
+                listingId: listingId,
+                guestEmail: appData.user.email,
+                hostName: listing.hostName,
+                title: listing.title,
+                checkin: checkin,
+                checkout: checkout,
+                status: 'confirmed',
+                price: listing.price,
+                totalPrice: listing.price * calculateNights(checkin, checkout)
+            };
+
+            appData.bookings.push(booking);
+            localStorage.setItem('localHavenBookings', JSON.stringify(appData.bookings));
+            appData.user.loyaltyPoints += 50;
+
+            alert(`Booking confirmed! Your stay at "${listing.title}" is from ${checkin} to ${checkout}.\nTotal: $${booking.totalPrice}`);
+            updateDashboards();
+            showSection('guest-dashboard');
+        }
+
+        function calculateNights(checkin, checkout) {
+            const c = new Date(checkin);
+            const co = new Date(checkout);
+            return Math.ceil((co - c) / (1000 * 60 * 60 * 24));
+        }
+
+        // ============= EXPERIENCES =============
+        function displayExperiences() {
+            const container = document.getElementById('experiencesContainer');
+            container.innerHTML = appData.experiences.map(exp => `
+                <div class="feature-card">
+                    <div style="font-size: 2rem; margin-bottom: 1rem;">🎓</div>
+                    <h3 style="color: var(--primary);">${exp.title}</h3>
+                    <p style="color: #666; font-size: 0.9rem; margin-bottom: 1rem;">${exp.description}</p>
+                    <div style="margin-bottom: 1rem; font-size: 0.9rem;">
+                        <strong>📍 ${exp.location}</strong><br>
+                        <strong>⏱️ ${exp.duration}</strong><br>
+                        <strong>👨‍🍳 Host: ${exp.hostName}</strong>
+                    </div>
+                    <div class="listing-rating" style="margin-bottom: 1rem;">
+                        ${'⭐'.repeat(Math.floor(exp.rating))} ${exp.rating} (${exp.reviews} reviews)
+                    </div>
+                    <div style="margin-bottom: 1rem;">
+                        <strong style="color: var(--primary); font-size: 1.2rem;">$${exp.price}</strong>
+                    </div>
+                    <button class="btn-primary" style="width: 100%;">Book Experience</button>
+                </div>
+            `).join('');
+        }
+
+        // ============= HOST ONBOARDING =============
+        function submitHostOnboarding() {
+            if (!document.getElementById('host-terms').checked || !document.getElementById('host-data').checked) {
+                alert('Please accept all terms and conditions');
+                return;
+            }
+
+            const hostData = {
+                name: document.getElementById('host-name').value,
+                email: document.getElementById('host-email').value,
+                phone: document.getElementById('host-phone').value,
+                location: document.getElementById('host-location').value,
+                languages: document.getElementById('host-language').value,
+                bio: document.getElementById('host-bio').value,
+                address: document.getElementById('home-address').value,
+                homeType: document.getElementById('home-type').value,
+                bedrooms: document.getElementById('home-bedrooms').value,
+                bathrooms: document.getElementById('home-bathrooms').value,
+                maxGuests: document.getElementById('home-guests').value,
+                submittedAt: new Date().toISOString(),
+                status: 'pending_verification'
+            };
+
+            localStorage.setItem('localHavenHostData', JSON.stringify(hostData));
+            alert('✅ Your application has been submitted! Our team will verify your information within 24-48 hours. You\'ll receive an email confirmation.');
+            showSection('host-dashboard');
+        }
+
+        // ============= DASHBOARDS =============
+        function updateDashboards() {
+            // Guest Dashboard
+            const upcomingBookings = appData.bookings.filter(b => new Date(b.checkout) > new Date());
+            const completedBookings = appData.bookings.filter(b => new Date(b.checkout) <= new Date());
+            
+            document.getElementById('upcoming-count').textContent = upcomingBookings.length;
+            document.getElementById('completed-count').textContent = completedBookings.length;
+            document.getElementById('loyalty-points').textContent = appData.user?.loyaltyPoints || 0;
+
+            if (appData.bookings.length > 0) {
+                const bookingsHTML = appData.bookings.map(b => `
+                    <div class="listing-card">
+                        <div class="listing-content">
+                            <div class="listing-header">
+                                <div>
+                                    <div class="listing-title">${b.title}</div>
+                                    <div style="color: #666;">Host: ${b.hostName}</div>
+                                </div>
+                                <div style="text-align: right;">
+                                    <span class="badge ${b.status === 'confirmed' ? 'badge-success' : 'badge-info'}">${b.status}</span>
+                                </div>
+                            </div>
+                            <p style="margin: 1rem 0; color: #666;">
+                                <strong>📅</strong> ${b.checkin} to ${b.checkout}<br>
+                                <strong>💰</strong> $${b.totalPrice}
+                            </p>
+                            <button class="btn-primary" onclick="writeReview(${b.id})">Write Review</button>
+                        </div>
+                    </div>
+                `).join('');
+                document.getElementById('guestBookingsContainer').innerHTML = bookingsHTML;
+            }
+
+            // Host Dashboard
+            const hostBookingsHTML = appData.bookings.length > 0 ? appData.bookings.map(b => `
+                <tr>
+                    <td>${b.guestEmail}</td>
+                    <td>${b.checkin}</td>
+                    <td>${b.checkout}</td>
+                    <td><span class="badge badge-success">${b.status}</span></td>
+                    <td><button class="btn-small btn-primary">Message</button></td>
+                </tr>
+            `).join('') : '<tr><td colspan="5" style="text-align: center; color: #999;">No bookings yet</td></tr>';
+            
+            document.getElementById('host-bookings-list').innerHTML = hostBookingsHTML;
+            document.getElementById('pending-bookings').textContent = appData.bookings.length;
+            document.getElementById('total-revenue').textContent = '$' + appData.bookings.reduce((sum, b) => sum + b.totalPrice, 0);
+        }
+
+        function updatePricing() {
+            const rate = document.getElementById('nightly-rate').value;
+            const adjustment = document.getElementById('seasonal-adjustment').value;
+            alert(`✅ Pricing updated!\nBase rate: $${rate}/night\nSeasonal adjustment: ${adjustment}%`);
+        }
+
+        function writeReview(bookingId) {
+            const booking = appData.bookings.find(b => b.id === bookingId);
+            if (!booking) return;
+
+            const rating = prompt(`Rate your stay at "${booking.title}" (1-5 stars):`, '5');
+            if (!rating) return;
+
+            const comment = prompt('Write your review:');
+            if (!comment) return;
+
+            const review = {
+                bookingId: bookingId,
+                rating: parseInt(rating),
+                comment: comment,
+                date: new Date().toLocaleDateString()
+            };
+
+            appData.reviews.push(review);
+            localStorage.setItem('localHavenReviews', JSON.stringify(appData.reviews));
+            alert('✅ Thank you for your review!');
+            updateDashboards();
+        }
+
+        // Load user data from localStorage on startup
+        window.addEventListener('load', function() {
+            const savedUser = localStorage.getItem('localHavenUser');
+            if (savedUser) {
+                appData.user = JSON.parse(savedUser);
+                updateAuthUI();
+            }
+
+            const savedBookings = localStorage.getItem('localHavenBookings');
+            if (savedBookings) {
+                appData.bookings = JSON.parse(savedBookings);
+            }
+
+            const savedReviews = localStorage.getItem('localHavenReviews');
+            if (savedReviews) {
+                appData.reviews = JSON.parse(savedReviews);
+            }
+
+            updateDashboards();
+        });
+    </script>
+</body>
+</html>
